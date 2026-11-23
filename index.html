@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Aung — Portfolio</title>
+<meta name="description" content="Dana Aung — ICT undergraduate at Rangsit University building full-stack web apps with React, Next.js and TypeScript, and 2D games in Unity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident junior engineer — clean, direct, a little playful.
+   IDEA: a game's title screen; the portfolio is "press start" on a career.
+   PICTURE: original pixel-art night scene from Her Last Knight style — knight on a platform, castle, moon.
+   COLOUR and TYPE: midnight ink ground, banner red accent, steel-blue support; Sora + Inter, Pixelify for the game bits.
+   LAYOUT: full-bleed hero scene band, then projects as wide cards with drawn previews, skills, education, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbfd,#0f1117);--ink:light-dark(#14161c,#eef1f6);--mute:light-dark(#5a6170,#9aa3b4);
+--card:light-dark(#ffffff,#171a23);--line:light-dark(#e3e6ee,#262b38);--red:light-dark(#e2412f,#ff5d4d);
+--steel:light-dark(#3d5a8a,#9fb8e6);--chip:light-dark(#eef2f9,#1f2430);--night:#0f1117}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Sora,Inter,system-ui,sans-serif;font-weight:800;text-decoration:none;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;background:var(--red);display:inline-block}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:8px 0}
+nav .links a:hover{color:var(--ink)}
+/* hero */
+.hero{background:var(--night);color:#eef1f6;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .tag{font-family:"Pixelify Sans",monospace;color:#ff8f84;font-size:16px;margin-bottom:14px}
+.hero h1{font-size:clamp(44px,7vw,76px);font-weight:800;letter-spacing:-.02em}
+.hero .role{font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(20px,2.4vw,26px);color:#9fb8e6;margin:14px 0 18px;font-weight:500}
+.hero p.lead{color:#b9c1d0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid transparent;font-size:15px;cursor:pointer;font-family:inherit}
+.btn.primary{background:#ff5d4d;color:#14161c}
+.btn.primary:hover{background:#ff7a6c}
+.btn.ghost{border-color:#3a4256;color:#eef1f6;background:transparent}
+.btn.ghost:hover{border-color:#9fb8e6}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #9fb8e6;outline-offset:3px}
+.scene{border-radius:18px;overflow:hidden;border:1px solid #262b38;box-shadow:0 30px 60px -20px #000a;background:#141a2e;aspect-ratio:4/3}
+.scene svg{display:block;width:100%;height:100%}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;color:#b9c1d0;font-size:14px}
+.facts b{display:block;color:#fff;font-family:Sora,Inter,system-ui,sans-serif;font-size:20px}
+.knight{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.knight{animation:none}html{scroll-behavior:auto}}
+.hero .tag{font-family:Inter,sans-serif;color:#b9c1d0;font-size:15px;font-weight:500;margin-bottom:16px;display:inline-flex;align-items:center;gap:10px;border:1px solid #262b38;border-radius:999px;padding:6px 14px}
+.hero .tag b,.status b{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px #3ddc8433;flex:none}
+.ide{position:relative;background:#161a24;border:1px solid #262b38;border-radius:16px;box-shadow:0 30px 60px -20px #000c;overflow:hidden}
+.ide .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#1d2230;border-bottom:1px solid #262b38}
+.ide .bar i{width:11px;height:11px;border-radius:50%;background:#3a4256}.ide .bar i:first-child{background:#ff5d4d}
+.ide .bar span{margin-left:10px;font:13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#b9c1d0;background:#161a24;padding:7px 12px;border-radius:6px 6px 0 0;margin-bottom:-12px}
+.code{margin:0;padding:22px 20px 64px;font:clamp(12.5px,1.25vw,15px)/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dfe5ef;overflow-x:auto;counter-reset:l}
+.code .ln{display:block;white-space:pre}
+.code .ln::before{counter-increment:l;content:counter(l);display:inline-block;width:2.2em;margin-right:1em;text-align:right;color:#4a5268}
+.code .k{color:#ff8f84}.code .s{color:#f6c86a}.code .p{color:#9fb8e6}.code .n{color:#ff8f84}
+.cur{display:inline-block;width:8px;height:1.1em;background:#9fb8e6;vertical-align:-.2em;margin-left:4px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.status{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:#0f1117;border:1px solid #262b38;color:#eef1f6;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+@media(max-width:600px){.code{padding:18px 14px 64px}.code .ln{white-space:pre-wrap;padding-left:3.2em;text-indent:-3.2em}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.panel dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;font-size:15px}
+.panel dt{color:var(--mute)}.panel dd{margin:0;font-weight:500}
+/* projects */
+.projects{display:grid;gap:28px;margin-top:36px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.proj:nth-child(even) .shot{order:2}
+.shot{background:var(--chip);display:flex;align-items:center;justify-content:center;padding:24px;min-height:260px}
+.shot svg{width:100%;max-width:420px;height:auto;display:block}
+.body{padding:clamp(22px,3vw,36px)}
+.kind{font-size:14px;color:var(--red);font-weight:600;margin-bottom:6px}
+.body ul{margin:14px 0 18px;padding-left:20px;color:var(--mute)}
+.body li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
+.plink{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:600;color:var(--steel);text-decoration:none;min-height:44px}
+.plink:hover{text-decoration:underline}
+.wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.media{background:#0f1117;padding:clamp(14px,2vw,22px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stage img[hidden],.stage video[hidden]{display:none}
+.badge{position:absolute;left:10px;bottom:10px;background:#0f1117cc;color:#eef1f6;font-size:13px;padding:4px 10px;border-radius:999px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stage img.contain{object-fit:contain}
+.thumbs button{position:relative;padding:0;border:2px solid #262b38;border-radius:8px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:16/9;min-height:44px}
+.thumbs button.on{border-color:#ff5d4d}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block;opacity:.7}
+.thumbs button.on img,.thumbs button:hover img{opacity:1}
+.thumbs span{position:absolute;left:0;right:0;bottom:0;background:#0f1117d9;color:#eef1f6;font-size:12px;padding:2px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:860px){.wide{grid-template-columns:minmax(0,1fr)}}
+/* skills */
+.alt{background:light-dark(#f2f4f9,#12151d)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:32px}
+.skills h3{font-size:18px;margin-bottom:14px}
+/* edu */
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:32px}
+.gpa{font-family:Sora,Inter,system-ui,sans-serif;font-size:44px;font-weight:800;color:var(--red);line-height:1}
+.lang{display:grid;gap:14px;margin-top:6px}
+.lang div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.lang span{color:var(--mute)}
+/* contact */
+.contact{background:var(--night);color:#eef1f6;text-align:center}
+.contact h2{font-size:clamp(32px,5vw,52px)}
+.contact .lead{margin:0 auto 26px;color:#b9c1d0}
+.contact .ctas{justify-content:center}
+.mail{font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(18px,3vw,26px);margin-top:26px;overflow-wrap:anywhere}
+#copied{min-height:22px;color:#9fb8e6;font-size:14px;margin-top:8px}
+footer{background:var(--night);color:#7d8699;text-align:center;font-size:13px;padding:18px 16px 28px;border-top:1px solid #1f2430}
+@media(max-width:860px){
+  .hero .wrap,.about,.proj{grid-template-columns:minmax(0,1fr)}
+  .proj:nth-child(even) .shot{order:0}
+  .shot{min-height:0}
+}
+@media(max-width:600px){nav .links{width:100%;justify-content:space-between}.panel dl{grid-template-columns:minmax(0,1fr)}.panel dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Dana Aung</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="tag"><b></b>Available for a Software Engineering internship</div>
+      <h1>Dana Aung</h1>
+      <div class="role">Full-stack developer · Software Engineering Intern candidate</div>
+      <p class="lead">ICT senior at Rangsit University. I build responsive web apps with React, Next.js and TypeScript on cloud backends — and 2D games in Unity when the browser isn't enough.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn ghost" href="https://github.com/DanaAung" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/dana-aung/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>LinkedIn</a>
+      </div>
+      <div class="facts">
+        <div><b>3</b>shipped projects</div>
+        <div><b>3.58</b>GPA</div>
+        <div><b>Bangkok</b>Pathum Thani, TH</div>
+      </div>
+    </div>
+    <div class="ide" role="img" aria-label="Code editor showing a developer profile: Dana Aung, full-stack developer, open to a software engineering internship">
+      <div class="bar"><i></i><i></i><i></i><span>profile.ts</span></div>
+      <pre class="code"><code><span class="ln"><span class="k">const</span> developer = {</span><span class="ln">  <span class="p">name</span>: <span class="s">"Dana Aung"</span>,</span><span class="ln">  <span class="p">role</span>: <span class="s">"Full-Stack Developer"</span>,</span><span class="ln">  <span class="p">education</span>: <span class="s">"B.Sc. ICT, Rangsit University"</span>,</span><span class="ln">  <span class="p">gpa</span>: <span class="n">3.58</span>,</span><span class="ln">  <span class="p">stack</span>: [<span class="s">"React"</span>, <span class="s">"Next.js"</span>, <span class="s">"TypeScript"</span>],</span><span class="ln">  <span class="p">backend</span>: [<span class="s">"Supabase"</span>, <span class="s">"Appwrite"</span>, <span class="s">"Node.js"</span>],</span><span class="ln">  <span class="p">alsoBuilds</span>: <span class="s">"2D games in Unity + C#"</span>,</span><span class="ln">  <span class="p">openTo</span>: <span class="s">"Software Engineering Internship"</span>,</span><span class="ln">};</span><span class="ln"></span><span class="ln"><span class="k">export default</span> developer;<span class="cur"></span></span></code></pre>
+      <div class="status"><b></b>Open to internships</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p class="lead">I'm a motivated ICT senior with a strong foundation in full-stack web development. I enjoy turning ideas into working products — from the database schema and auth flow to the last pixel of a responsive UI.</p>
+      <p class="lead">My recent work spans cloud storage, real-time data apps and game development. I'm looking for a Software Engineering internship where I can contribute hands-on code, learn from a strong team, and solve real problems.</p>
+    </div>
+    <div class="panel">
+      <dl>
+        <dt>Focus</dt><dd>Full-stack web · Front-end · Game dev</dd>
+        <dt>Seeking</dt><dd>Software Engineering Internship</dd>
+        <dt>Study</dt><dd>B.Sc. ICT, Rangsit University</dd>
+        <dt>Location</dt><dd>Pathum Thani, Bangkok</dd>
+        <dt>Languages</dt><dd>Burmese (native), English</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <p class="lead">Three builds that show how I work across the stack — and beyond the browser.</p>
+    <div class="projects">
+
+      <article class="proj wide">
+        <div class="media">
+          <div class="stage" style="background:#f3f5f9">
+            <img class="si contain" src="media/dna-dashboard.jpg" alt="Dashboard">
+            <span class="badge">Dashboard</span>
+          </div>
+          <div class="thumbs">
+            <button type="button" class="on" aria-pressed="true" data-i="media/dna-dashboard.jpg" data-l="Dashboard" data-fit="contain"><img src="media/dna-dashboard.jpg" alt=""><span>Dashboard</span></button>
+            <button type="button" aria-pressed="false" data-i="media/dna-actions.jpg" data-l="File actions menu" data-fit="contain"><img src="media/dna-actions.jpg" alt=""><span>File actions</span></button>
+            <button type="button" aria-pressed="false" data-i="media/dna-signin.jpg" data-l="Sign in" data-fit="contain"><img src="media/dna-signin.jpg" alt=""><span>Sign in</span></button>
+            <button type="button" aria-pressed="false" data-i="media/dna-signup.jpg" data-l="Sign up" data-fit="contain"><img src="media/dna-signup.jpg" alt=""><span>Sign up</span></button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="kind">Full-stack web app · Next.js</div>
+          <h3>DNADrive — Cloud Storage</h3>
+          <p class="lead" style="margin-top:10px">A full-stack cloud storage app where users upload, organize and securely manage their files, like a personal Google Drive.</p>
+          <ul>
+            <li>Supabase handles sign-up and sign-in, the database and secure cloud file storage.</li>
+            <li>Dashboard shows storage used against a 2 GB quota, sorts files into Documents, Images, Media and Others with size totals, and lists recent uploads.</li>
+            <li>Every file can be renamed, inspected, shared, downloaded or deleted, with search across the whole drive.</li>
+            <li>Responsive, accessible UI built with Tailwind CSS and Shadcn UI on the Next.js App Router.</li>
+          </ul>
+          <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Shadcn UI</li><li>Supabase</li></ul>
+          <a class="plink" href="https://github.com/DanaAung" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="proj wide">
+        <div class="media">
+          <div class="stage">
+            <img class="si" src="media/movie-home.jpg" alt="Home page" style="object-position:top">
+            <span class="badge">Home page</span>
+          </div>
+          <div class="thumbs">
+            <button type="button" class="on" aria-pressed="true" data-i="media/movie-home.jpg" data-l="Home page" data-pos="top"><img src="media/movie-home.jpg" alt=""><span>Home</span></button>
+            <button type="button" aria-pressed="false" data-i="media/movie-search.jpg" data-l="Search results for “Spider Man”" data-pos="top"><img src="media/movie-search.jpg" alt=""><span>Search</span></button>
+            <button type="button" aria-pressed="false" data-i="media/movie-trending.jpg" data-l="Trending Movies" data-fit="contain"><img src="media/movie-trending.jpg" alt=""><span>Trending</span></button>
+            <button type="button" aria-pressed="false" data-i="media/movie-all.jpg" data-l="All Movies grid" data-pos="top"><img src="media/movie-all.jpg" alt="" style="object-position:top"><span>All movies</span></button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="kind">Single-page web app · React</div>
+          <h3>Movie Discovery &amp; Analytics</h3>
+          <p class="lead" style="margin-top:10px">Find movies you'll enjoy without the hassle: search thousands of titles and see what other people are searching for right now.</p>
+          <ul>
+            <li>Built in React, pulling real-time movie data from the TMDB API into a responsive grid with poster, rating, language and release year.</li>
+            <li>Debounced search updates results as you type while keeping API requests to a minimum.</li>
+            <li>Search-analytics pipeline on Appwrite records user queries and ranks the most-searched titles in a Top 5 Trending section.</li>
+          </ul>
+          <ul class="chips"><li>React.js</li><li>JavaScript (ES6+)</li><li>TMDB API</li><li>Appwrite</li></ul>
+          <a class="plink" href="https://github.com/DanaAung" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="proj wide">
+        <div class="media">
+          <div class="stage">
+            <video class="sv" src="media/victory.mp4" poster="media/victory.jpg" muted loop playsinline preload="metadata" aria-label="Gameplay clip of Her Last Knight"></video>
+            <img class="si" src="media/title.jpg" alt="" hidden>
+            <span class="badge">Gameplay · Victory run</span>
+          </div>
+          <div class="thumbs">
+            <button type="button" class="on" data-v="media/victory.mp4" data-p="media/victory.jpg" data-l="Gameplay · Victory run" aria-pressed="true"><img src="media/victory.jpg" alt=""><span>▶ Victory</span></button>
+            <button type="button" data-v="media/gameover.mp4" data-p="media/gameover.jpg" data-l="Gameplay · Game over" aria-pressed="false"><img src="media/gameover.jpg" alt=""><span>▶ Game over</span></button>
+            <button type="button" data-i="media/title.jpg" data-l="Title screen" aria-pressed="false"><img src="media/title.jpg" alt=""><span>Title</span></button>
+            <button type="button" data-i="media/pause.jpg" data-l="Pause menu" aria-pressed="false"><img src="media/pause.jpg" alt=""><span>Pause</span></button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="kind">2D action platformer · Unity</div>
+          <h3>Her Last Knight</h3>
+          <p class="lead" style="margin-top:10px">A 2D action platformer built in Unity and C# where you play as the last surviving knight defending a princess against waves of 30 skeletons.</p>
+          <ul>
+            <li>Skeletons close in from both sides; the knight cuts them down with a sword-slash attack. Defeat all 30 to win.</li>
+            <li>Two lives to protect: the knight's 10 hearts and the princess's 5 lives, tracked live on the HUD.</li>
+            <li>Built the full game loop in C#: main menu, pause and resume, timer, kill counter, hit feedback, and Victory and Game Over screens with restart.</li>
+            <li>Levels made from free backgrounds and sprite assets from itch.io.</li>
+          </ul>
+          <ul class="chips"><li>Unity</li><li>C#</li><li>2D Physics</li><li>Game UI</li></ul>
+          <a class="plink" href="https://github.com/DanaAung" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">The tools I reach for day to day.</p>
+    <div class="skills">
+      <div class="panel"><h3>Languages</h3><ul class="chips"><li>JavaScript (ES6+)</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li><li>SQL</li><li>Python</li><li>C#</li></ul></div>
+      <div class="panel"><h3>Frameworks</h3><ul class="chips"><li>React.js</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>Tailwind CSS</li><li>Shadcn UI</li><li>Unity</li></ul></div>
+      <div class="panel"><h3>Tools &amp; cloud</h3><ul class="chips"><li>Supabase</li><li>Appwrite</li><li>Git</li><li>GitHub</li><li>VS Code</li><li>WebStorm</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="panel">
+        <div class="kind">Rangsit University · Rangsit International College</div>
+        <h3>Bachelor of Science in Information and Communication Technology</h3>
+        <p class="lead" style="margin-top:10px">Expected graduation: December 2027</p>
+        <div class="gpa">3.58</div><span style="color:var(--mute);font-size:14px">Cumulative GPA</span>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:14px">Languages</h3>
+        <div class="lang">
+          <div><b>Burmese</b><span>Native</span></div>
+          <div><b>English</b><span>Upper intermediate</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p class="lead">I'm open to Software Engineering internships. The fastest way to reach me is email or LinkedIn.</p>
+    <div class="ctas">
+      <button class="btn primary" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/dana-aung/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/DanaAung" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="mail"><a href="mailto:danaaung540@gmail.com">danaaung540@gmail.com</a></div>
+    <div id="copied" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>© 2026 Dana Aung · Built with HTML &amp; CSS</footer>
+
+<script>
+{
+  const rows=[
+    ".....RR.....",
+    "....RR......",
+    "...SSSS.....",
+    "..SSSSSS....",
+    "..SDDDDS....",
+    "..SSSSSS..W.",
+    "...CCCC...W.",
+    ".AACCCCAA.W.",
+    ".A.CCCC.AHW.",
+    "...BBBB..H..",
+    "...B..B.....",
+    "..BB..BB...."];
+  const col={R:"#ff5d4d",S:"#c9d1dc",D:"#1b1e24",C:"#8a96a8",A:"#6b778a",W:"#eef2f7",H:"#c9a46a",B:"#3a4150"};
+  const sprite=p=>rows.map((r,y)=>[...r].map((c,x)=>col[c]?`<rect x="${x*p}" y="${y*p}" width="${p}" height="${p}" fill="${col[c]}"/>`:"").join("")).join("");
+  const k1=document.getElementById("knight"); if(k1) k1.innerHTML=sprite(8);
+  const k2=document.getElementById("knight2"); if(k2) k2.innerHTML=sprite(4);
+  const st=document.getElementById("stars");
+  if(st){let s="",seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+    for(let i=0;i<40;i++){const z=rnd()<.2?3:2;s+=`<rect x="${Math.floor(rnd()*470)}" y="${Math.floor(rnd()*170)}" width="${z}" height="${z}" opacity="${(.4+rnd()*.6).toFixed(2)}"/>`}
+    st.innerHTML=s}
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const play=v=>{if(!calm){const r=v.play();if(r&&r.catch)r.catch(()=>{})}};
+  document.querySelectorAll(".media").forEach(m=>{
+    const v=m.querySelector(".sv"),im=m.querySelector(".si"),bd=m.querySelector(".badge"),th=m.querySelector(".thumbs");
+    if(v){play(v);if(calm)v.controls=true;v.addEventListener("click",()=>v.paused?v.play().catch(()=>{}):v.pause())}
+    th.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+      th.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});
+      bd.textContent=b.dataset.l;
+      if(b.dataset.v&&v){im.hidden=true;v.hidden=false;v.poster=b.dataset.p;v.src=b.dataset.v;play(v)}
+      else{if(v){v.pause();v.hidden=true}im.src=b.dataset.i;im.alt=b.dataset.l;im.classList.toggle("contain",b.dataset.fit==="contain");im.style.objectPosition=b.dataset.pos||"center";im.hidden=false}});
+  });
+  const btn=document.getElementById("copy"),msg=document.getElementById("copied");
+  btn.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText("danaaung540@gmail.com");msg.textContent="Email copied to clipboard."}
+    catch(e){msg.textContent="Copy blocked — the address is shown above."}
+  });
+}
+</script>
+</body>
+</html>
