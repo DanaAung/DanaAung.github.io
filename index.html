@@ -118,6 +118,18 @@ nav .links a:hover{color:var(--ink)}
 .lang{display:grid;gap:14px;margin-top:6px}
 .lang div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .lang span{color:var(--mute)}
+.edu2{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:32px}
+.tl{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl>li{position:relative;margin-bottom:22px}.tl>li:last-child{margin-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-27px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--steel)}
+.tl>li.now::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 22%,transparent)}
+.when{font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;font-size:15px;color:var(--steel);margin-bottom:8px}
+.tl .panel h3{font-size:20px}
+.note{color:var(--mute);margin:10px 0 12px}
+.gpa-row{display:flex;align-items:baseline;gap:10px;margin:14px 0 0;color:var(--mute);font-size:14px}
+.gpa-row .gpa{font-size:36px}
+@media(max-width:860px){.edu2{grid-template-columns:minmax(0,1fr)}}
 /* contact */
 .contact{background:var(--night);color:#eef1f6;text-align:center}
 .contact h2{font-size:clamp(32px,5vw,52px)}
@@ -299,14 +311,37 @@ footer{background:var(--night);color:#7d8699;text-align:center;font-size:13px;pa
 <section class="band alt" id="education">
   <div class="wrap">
     <h2>Education</h2>
-    <div class="edu">
-      <div class="panel">
-        <div class="kind">Rangsit University · Rangsit International College</div>
-        <h3>Bachelor of Science in Information and Communication Technology</h3>
-        <p class="lead" style="margin-top:10px">Expected graduation: December 2027</p>
-        <div class="gpa">3.58</div><span style="color:var(--mute);font-size:14px">Cumulative GPA</span>
-      </div>
-      <div class="panel">
+    <p class="lead">My path started in science and medicine. When COVID-19 closed my university, I moved into technology and found what I love building.</p>
+    <div class="edu2">
+      <ol class="tl">
+        <li class="now">
+          <div class="when">Expected Dec 2027</div>
+          <div class="panel">
+            <div class="kind">Rangsit University · Rangsit International College, Thailand</div>
+            <h3>Bachelor of Science in Information and Communication Technology</h3>
+            <p class="gpa-row"><span class="gpa">3.58</span><span>Cumulative GPA</span></p>
+            <p class="note">Full-stack web development, databases and software engineering.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">2018 – 2020</div>
+          <div class="panel">
+            <div class="kind">University of Medicine, Taunggyi · Myanmar</div>
+            <h3>Medical studies</h3>
+            <p class="note">Two years of a demanding science programme. Studies were interrupted when universities closed during the COVID-19 pandemic.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">2016 – 2017</div>
+          <div class="panel">
+            <div class="kind">No. (1) Basic Education High School, Mudon · Mon State, Myanmar</div>
+            <h3>High school graduation</h3>
+            <p class="note">Graduated with 4 distinctions:</p>
+            <ul class="chips"><li>Mathematics</li><li>Physics</li><li>Chemistry</li><li>Biology</li></ul>
+          </div>
+        </li>
+      </ol>
+      <div class="panel side">
         <h3 style="margin-bottom:14px">Languages</h3>
         <div class="lang">
           <div><b>Burmese</b><span>Native</span></div>
